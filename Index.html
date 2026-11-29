@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume - พิมพ์ชนก อินทะวัท (วิว)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background-color: #fdf6f5;
+      color: #4a3531;
+      line-height: 1.65;
+    }
+
+    /* ส่วนหัวสีชมพูน้ำตาลละมุน คล้ายตัวอย่าง */
+    .hero {
+      background: linear-gradient(180deg, #f8d7da 0%, #edd1cb 65%, #e3c1b8 100%);
+      text-align: center;
+      padding: 46px 20px 38px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 6px 20px rgba(92, 61, 56, 0.08);
+    }
+
+    .avatar-box {
+      width: 145px;
+      height: 175px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      border: 5px solid #fffaf9;
+      background-color: #f3dfd9;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(92, 61, 56, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fffaf9;
+      color: #7c524a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(92, 61, 56, 0.06);
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #4a312c;
+      margin-bottom: 4px;
+    }
+
+    .hero .nickname {
+      font-size: 1rem;
+      color: #7c524a;
+      font-weight: 500;
+    }
+
+    /* กล่องเนื้อหาหลัก */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 26px 20px 50px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      display: inline-block;
+      background-color: #6d4740;
+      color: #fffaf9;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(109, 71, 64, 0.16);
+    }
+
+    .card {
+      background-color: #fffaf9;
+      border: 1.5px solid #e6c6c0;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(109, 71, 64, 0.05);
+    }
+
+    .info-row {
+      margin-bottom: 10px;
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #9e6760;
+      display: block;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      color: #4a3531;
+    }
+
+    /* แท็กทักษะ */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background-color: #f9e4e6;
+      color: #6d4740;
+      border: 1px solid #e3b8bc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* รายการประสบการณ์ */
+    .exp-item {
+      background-color: #fffaf9;
+      border: 1.5px solid #e6c6c0;
+      border-left: 5px solid #c98689;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-year {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b56c70;
+    }
+
+    .exp-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4a312c;
+      margin: 2px 0;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      color: #6c504b;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #9e6760;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ส่วนหัวโปรไฟล์ -->
+  <header class="hero">
+    <div class="avatar-box">
+      <!-- อัปโหลดรูปถ่ายชื่อ profile.jpg ไว้คู่กับไฟล์ index.html รูปจะขึ้นอัตโนมัติ -->
+      <img src="profile.jpg" alt="พิมพ์ชนก อินทะวัท" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#8c5e57;font-size:0.9rem;\'>profile.jpg</span>';">
+    </div>
+    <div class="badge">RESUME · DIGITAL MEDIA</div>
+    <h1>พิมพ์ชนก อินทะวัท</h1>
+    <p class="nickname">ชื่อเล่น : วิว</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ประวัติส่วนตัว -->
+    <section class="section">
+      <div class="section-title">ประวัติส่วนตัว</div>
+      <div class="card">
+        <div class="info-row">
+          <span class="info-label">ชื่อ-นามสกุล</span>
+          <span class="info-value">นางสาวพิมพ์ชนก อินทะวัท</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ชื่อเล่น</span>
+          <span class="info-value">วิว</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">วัน-เดือน-ปีเกิด</span>
+          <span class="info-value">18 มกราคม 2544 (อายุ 25 ปี)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">สัญชาติ</span>
+          <span class="info-value">ไทย</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- การศึกษา -->
+    <section class="section">
+      <div class="section-title">การศึกษา</div>
+      <div class="card">
+        <div class="info-row">
+          <span class="info-label">ระดับปริญญาตรี (กำลังศึกษา)</span>
+          <span class="info-value">
+            <strong>มหาวิทยาลัยธนบุรี</strong><br>
+            คณะวิทยาศาสตร์และเทคโนโลยี<br>
+            สาขาวิชาเทคโนโลยีดิจิทัลมีเดีย
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ทักษะ -->
+    <section class="section">
+      <div class="section-title">ทักษะความสามารถ</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">การผลิตสื่อดิจิทัล &amp; คอนเทนต์</span>
+        <span class="skill-pill">TikTok Live &amp; การนำเสนอสินค้า</span>
+        <span class="skill-pill">ตัดต่อวิดีโอสั้น &amp; กราฟิกพื้นฐาน</span>
+        <span class="skill-pill">แอดมินเพจ &amp; ดูแลลูกค้าออนไลน์</span>
+        <span class="skill-pill">การขาย &amp; ประชาสัมพันธ์แบรนด์</span>
+      </div>
+    </section>
+
+    <!-- ประสบการณ์ทำงาน -->
+    <section class="section">
+      <div class="section-title">ประสบการณ์ทำงาน</div>
+      <div class="exp-item">
+        <div class="exp-year">ปี 2569</div>
+        <div class="exp-role">พนักงานเชียร์ขาย (PC) &amp; ประชาสัมพันธ์สินค้า</div>
+        <div class="exp-desc">บ.ชายา ซัพพลาย จำกัด (เดอะมอลล์บางแค) และแคมเปญสินค้าอุปโภคบริโภค</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">ปี 2569</div>
+        <div class="exp-role">TikTok Live Streamer &amp; Content Creator</div>
+        <div class="exp-desc">ไลฟ์สดแนะนำผลิตภัณฑ์สกินแคร์ เครื่องสำอาง และตัดต่อวิดีโอโปรโมตสินค้า</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">ปี 2567 – 2569</div>
+        <div class="exp-role">แอดมินเพจ &amp; ฝ่ายขายออนไลน์</div>
+        <div class="exp-desc">ตอบแชตลูกค้า สรุปออเดอร์ และดูแลการขายผ่านช่องทางโซเชียลมีเดีย</div>
+      </div>
+    </section>
+
+    <!-- ช่องทางติดต่อ -->
+    <section class="section">
+      <div class="section-title">ช่องทางติดต่อ</div>
+      <div class="card">
+        <div class="info-row">
+          <span class="info-label">เบอร์โทรศัพท์</span>
+          <span class="info-value">[ใส่เบอร์โทรศัพท์ของคุณ]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">อีเมล</span>
+          <span class="info-value">[ใส่อีเมลของคุณ]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ที่อยู่</span>
+          <span class="info-value">กรุงเทพมหานคร</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Pimchanok Intawat · Digital Media Resume
+    </footer>
+
+  </main>
+
+</body>
+</html>
